@@ -3,36 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pedidos</title>
-<link rel="stylesheet" href="style.css">
+<title>Bon Gout</title>
+<link rel="stylesheet" href="inicio.css">
 </head>
+
 <body>
 
-<div class="pedido">
+<div class="overlay">
 
-    <!-- espaço vazio para "descer" as opções -->
-    <div class="espaco-topo"></div>
-
-    <!-- área deslizante -->
-    <div class="lista-scroll">
-        <div id="lista-trufas"></div>
+    <div class="botoes">
+        <button class="btn principal" onclick="irCadastro()">Seja Cliente</button>
+        <button class="btn" onclick="irLogin()">Login</button>
+        <button class="btn" onclick="irContato()">Contato / Agenda</button>
     </div>
-
-    <div class="resumo">
-        <p>Total: R$ <span id="total">0.00</span></p>
-        <p>Frete: R$ <span id="frete">6.00</span></p>
-        <p class="final">Valor Final: R$ <span id="final">0.00</span></p>
-    </div>
-
-    <div class="aviso">
-        QUANTIDADE: <span id="quantidade">0</span><br>
-        entrega gratuita a partir de 20 trufas
-    </div>
-
-    <button onclick="finalizarPedido()">Finalizar Pedido</button>
 
 </div>
 
-<script src="script.js"></script>
+<script>
+function irCadastro(){
+    alert("Aqui vai a tela de cadastro");
+    // window.location.href = "cadastro.html"
+}
+
+function irLogin(){
+    alert("Aqui vai a tela de login");
+    // window.location.href = "login.html"
+}
+
+function irContato(){
+    alert("Aqui vai WhatsApp ou agenda");
+    // window.location.href = "contato.html"
+}
+</script>
+
 </body>
 </html>

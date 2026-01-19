@@ -1,0 +1,95 @@
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   BASE MOBILE
+========================= */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+/* =========================
+   BODY – MOBILE ONLY
+========================= */
+body {
+    max-width: 430px;      /* trava como celular */
+    margin: 0 auto;
+    min-height: 100vh;
+
+    background-image: url("tela\ inicial.jpeg");
+
+    /* 🔥 AQUI ESTÁ O SEGREDO */
+    background-size: cover;        /* adapta à tela */
+    background-position: center;  /* centraliza */
+    background-repeat: no-repeat;
+
+    background-color: #f5d6d6;
+}
+
+/* =========================
+   OVERLAY
+========================= */
+.overlay {
+    width: 100%;
+    min-height: 100vh;
+
+    background: rgba(255, 220, 220, 0.25);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+.botoes {
+    width: 90%;
+    margin-top: 200px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* =========================
+   BOTÕES – TOUCH
+========================= */
+.btn {
+    width: 100%;
+    padding: 18px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 40px;
+
+    background: #7a3b2e;
+    color: #fff;
+
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+
+    transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.btn:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+}
+
+/* =========================
+   BOTÃO PRINCIPAL
+========================= */
+.principal {
+    background: #5c261c;
+}
