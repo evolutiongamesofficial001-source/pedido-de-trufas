@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #f3c9ce;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: Georgia, serif;
+}
+
+.pedido {
+    width: 95%;
+    max-width: 420px;
+    margin: 10px auto;
+    padding: 18px;
+
+    background-image: url("fundo\ cadarpio.jpeg");
+    background-size: cover;
+    background-position: center;
+
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.espaco-topo {
+    height: 120px;
+}
+
+/* ÁREA DESLIZÁVEL */
+.lista-scroll {
+    width: 100%;
+    max-height: 45vh;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 🔽 CAIXA DA OPÇÃO MAIS LARGA */
+.trufa {
+    width: 100%; /* antes era 95% */
+    background: rgba(255,255,255,978);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.trufa h3 {
+    font-size: 16px;
+    color: #5a1f1f;
+}
+
+/* BOTÕES MAIS LARGOS */
+.opcoes {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.opcoes button {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    background: #c47a7a;
+    color: white;
+    font-size: 14px;
+}
+
+/* CONTADOR */
+.contador {
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.resumo {
+    width: 100%;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.85);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.final {
+    font-weight: bold;
+}
+
+.aviso {
+    margin-top: 6px;
+    font-size: 12px;
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 22px;
+    background: #7a2c2c;
+    color: white;
+    font-size: 16px;
+}
