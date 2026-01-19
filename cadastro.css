@@ -10,6 +10,7 @@ html, body {
     height: 100%;
 }
 
+/* BODY MOBILE */
 body {
     max-width: 430px;
     margin: 0 auto;
@@ -21,44 +22,49 @@ body {
     background-repeat: no-repeat;
 }
 
-/* FUNDO COM SOMBRA */
+/* CAMADA DE CONTRASTE */
 .overlay {
     width: 100%;
     min-height: 100vh;
-    background: rgba(255, 220, 220, 0.35);
+    background: linear-gradient(
+        rgba(0,0,0,0.25),
+        rgba(0,0,0,0.45)
+    );
 
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* CAIXA */
+/* ÁREA DO FORMULÁRIO (SEM FUNDO) */
 .form-box {
     width: 90%;
-    background: rgba(255, 255, 255, 0.95);
     padding: 20px;
-    border-radius: 22px;
 
     display: flex;
     flex-direction: column;
     gap: 14px;
-
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 
+/* TÍTULO */
 .form-box h2 {
     text-align: center;
-    color: #5c261c;
-    font-size: 22px;
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 10px;
 }
 
+/* INPUTS */
 .form-box input {
-    padding: 14px;
-    border-radius: 14px;
-    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 30px;
+    border: none;
     font-size: 16px;
+
+    background: rgba(255,255,255,0.9);
 }
 
+/* BOTÕES */
 .form-box button {
     padding: 16px;
     border-radius: 30px;
@@ -73,10 +79,12 @@ body {
 
 /* BOTÃO SECUNDÁRIO */
 .form-box .secundario {
-    background: #a35a4c;
+    background: rgba(255,255,255,0.85);
+    color: #5c261c;
     font-size: 15px;
 }
 
+/* EFEITO TOQUE */
 .form-box button:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
 }
