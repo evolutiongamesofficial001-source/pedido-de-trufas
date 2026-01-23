@@ -1,4 +1,5 @@
-const trufas = [
+// ===== SABORES FIXOS =====
+const trufasFixas = [
     { nome: "Brigadeiro", pequena: 3, grande: 6 },
     { nome: "Brigadeiro Branco", pequena: 3, grande: 6 },
     { nome: "Ninho", pequena: 4, grande: 7 },
@@ -6,45 +7,81 @@ const trufas = [
     { nome: "Morango Trufado", grande: 7 }
 ];
 
+let trufas = [];
 let total = 0;
 let quantidade = 0;
 let frete = 6;
 
 const lista = document.getElementById("lista-trufas");
 
+// ===== BUSCAR DO FIREBASE =====
+async function carregarTrufas() {
+    try {
+        const res = await fetch(
+            "https://like-deslike-e-comentario-default-rtdb.firebaseio.com/trufas.json"
+        );
+        const data = await res.json();
+
+        const trufasServidor = [];
+
+        if (data) {
+            Object.values(data).forEach(t => {
+                trufasServidor.push({
+                    nome: t.nome,
+                    pequena: t.pequena || null,
+                    grande: t.grande || null
+                });
+            });
+        }
+
+        // junta fixas + servidor
+        trufas = [...trufasFixas, ...trufasServidor];
+
+        criarLista();
+    } catch (e) {
+        console.error("Erro ao carregar sabores", e);
+        trufas = [...trufasFixas];
+        criarLista();
+    }
+}
+
 // ===== CRIAR LISTA =====
-trufas.forEach((trufa, index) => {
-    trufa.itens = [];
+function criarLista() {
+    lista.innerHTML = "";
 
-    const div = document.createElement("div");
-    div.className = "trufa";
+    trufas.forEach((trufa, index) => {
+        trufa.itens = [];
 
-    let html = `<h3>${trufa.nome}</h3>`;
+        const div = document.createElement("div");
+        div.className = "trufa";
 
-    ["pequena", "grande"].forEach(tamanho => {
-        if (!trufa[tamanho]) return;
+        let html = `<h3>${trufa.nome}</h3>`;
 
-        html += `
-            <div class="linha">
-                <select id="casca-${index}-${tamanho}">
-                    <option value="preta">Casca Preta</option>
-                    <option value="branca">Casca Branca</option>
-                </select>
+        ["pequena", "grande"].forEach(tamanho => {
+            if (!trufa[tamanho]) return;
 
-                <button onclick="add(${index}, '${tamanho}')">
-                    + ${tamanho} R$ ${trufa[tamanho].toFixed(2)}
-                </button>
+            html += `
+                <div class="linha">
+                    <select id="casca-${index}-${tamanho}">
+                        <option value="preta">Casca Preta</option>
+                        <option value="branca">Casca Branca</option>
+                    </select>
 
-                <button onclick="remover(${index}, '${tamanho}')">-</button>
+                    <button onclick="add(${index}, '${tamanho}')">
+                        + ${tamanho} R$ ${trufa[tamanho].toFixed(2)}
+                    </button>
 
-                <span id="q-${index}-${tamanho}">0</span>
-            </div>
-        `;
+                    <button onclick="remover(${index}, '${tamanho}')">-</button>
+
+                    <span id="q-${index}-${tamanho}">0</span>
+                </div>
+            `;
+        });
+
+        div.innerHTML = html;
+        lista.appendChild(div);
     });
-
-    div.innerHTML = html;
-    lista.appendChild(div);
-});
+}
 
 // ===== ADICIONAR =====
 function add(index, tamanho) {
@@ -93,15 +130,8 @@ function atualizarResumo() {
 // ===== FINALIZAR =====
 function finalizarPedido() {
     const nome = document.getElementById("nome").value.trim();
-    if (!nome) {
-        alert("Digite seu nome");
-        return;
-    }
-
-    if (quantidade === 0) {
-        alert("Adicione ao menos uma trufa");
-        return;
-    }
+    if (!nome) return alert("Digite seu nome");
+    if (quantidade === 0) return alert("Adicione ao menos uma trufa");
 
     const blocos = [];
 
@@ -112,14 +142,8 @@ function finalizarPedido() {
 
         trufa.itens.forEach(item => {
             const chave = `${item.tamanho}-${item.casca}-${item.preco}`;
-
             if (!mapa[chave]) {
-                mapa[chave] = {
-                    tamanho: item.tamanho,
-                    casca: item.casca,
-                    preco: item.preco,
-                    qtd: 0
-                };
+                mapa[chave] = { ...item, qtd: 0 };
             }
             mapa[chave].qtd++;
         });
@@ -155,3 +179,6 @@ function finalizarPedido() {
     })
     .catch(() => alert("Erro ao enviar pedido"));
 }
+
+// ===== INICIAR =====
+carregarTrufas();
