@@ -1,10 +1,5 @@
 // ===== SABORES FIXOS =====
 const trufasFixas = [
-    { nome: "Brigadeiro", pequena: 3, grande: 6 },
-    { nome: "Brigadeiro Branco", pequena: 3, grande: 6 },
-    { nome: "Ninho", pequena: 4, grande: 7 },
-    { nome: "Maracujá", pequena: 4, grande: 7 },
-    { nome: "Morango Trufado", grande: 7 }
 ];
 
 let trufas = [];
