@@ -1,6 +1,4 @@
-// ===== SABORES FIXOS =====
-const trufasFixas = [
-];
+const trufasFixas = [];
 
 let trufas = [];
 let total = 0;
@@ -9,7 +7,6 @@ let frete = 6;
 
 const lista = document.getElementById("lista-trufas");
 
-// ===== BUSCAR DO FIREBASE =====
 async function carregarTrufas() {
     try {
         const res = await fetch(
@@ -17,58 +14,44 @@ async function carregarTrufas() {
         );
         const data = await res.json();
 
-        const trufasServidor = [];
-
         if (data) {
-            Object.values(data).forEach(t => {
-                trufasServidor.push({
-                    nome: t.nome,
-                    pequena: t.pequena || null,
-                    grande: t.grande || null
-                });
-            });
+            trufas = Object.values(data).map(t => ({
+                nome: t.nome,
+                pequena: t.pequena || null,
+                grande: t.grande || null,
+                itens: []
+            }));
         }
 
-        // junta fixas + servidor
-        trufas = [...trufasFixas, ...trufasServidor];
-
         criarLista();
-    } catch (e) {
-        console.error("Erro ao carregar sabores", e);
-        trufas = [...trufasFixas];
+    } catch {
         criarLista();
     }
 }
 
-// ===== CRIAR LISTA =====
 function criarLista() {
     lista.innerHTML = "";
 
     trufas.forEach((trufa, index) => {
-        trufa.itens = [];
-
         const div = document.createElement("div");
         div.className = "trufa";
 
         let html = `<h3>${trufa.nome}</h3>`;
 
-        ["pequena", "grande"].forEach(tamanho => {
-            if (!trufa[tamanho]) return;
+        ["pequena", "grande"].forEach(t => {
+            if (!trufa[t]) return;
 
             html += `
                 <div class="linha">
-                    <select id="casca-${index}-${tamanho}">
+                    <select id="casca-${index}-${t}">
                         <option value="preta">Casca Preta</option>
                         <option value="branca">Casca Branca</option>
                     </select>
-
-                    <button onclick="add(${index}, '${tamanho}')">
-                        + ${tamanho} R$ ${trufa[tamanho].toFixed(2)}
+                    <button onclick="add(${index}, '${t}')">
+                        + ${t} R$ ${trufa[t].toFixed(2)}
                     </button>
-
-                    <button onclick="remover(${index}, '${tamanho}')">-</button>
-
-                    <span id="q-${index}-${tamanho}">0</span>
+                    <button onclick="remover(${index}, '${t}')">-</button>
+                    <span id="q-${index}-${t}">0</span>
                 </div>
             `;
         });
@@ -78,7 +61,6 @@ function criarLista() {
     });
 }
 
-// ===== ADICIONAR =====
 function add(index, tamanho) {
     const trufa = trufas[index];
     const casca = document.getElementById(`casca-${index}-${tamanho}`).value;
@@ -88,11 +70,10 @@ function add(index, tamanho) {
     total += preco;
     quantidade++;
 
-    atualizarQtd(index, tamanho);
     atualizarResumo();
+    atualizarQtd(index, tamanho);
 }
 
-// ===== REMOVER =====
 function remover(index, tamanho) {
     const trufa = trufas[index];
     const i = trufa.itens.findIndex(i => i.tamanho === tamanho);
@@ -102,60 +83,66 @@ function remover(index, tamanho) {
     trufa.itens.splice(i, 1);
     quantidade--;
 
-    atualizarQtd(index, tamanho);
     atualizarResumo();
+    atualizarQtd(index, tamanho);
 }
 
 function atualizarQtd(index, tamanho) {
-    const trufa = trufas[index];
-    const qtd = trufa.itens.filter(i => i.tamanho === tamanho).length;
+    const qtd = trufas[index].itens.filter(i => i.tamanho === tamanho).length;
     document.getElementById(`q-${index}-${tamanho}`).innerText = qtd;
 }
 
-// ===== RESUMO =====
 function atualizarResumo() {
     frete = quantidade >= 20 ? 0 : 6;
-
     document.getElementById("quantidade").innerText = quantidade;
     document.getElementById("total").innerText = total.toFixed(2);
     document.getElementById("frete").innerText = frete.toFixed(2);
     document.getElementById("final").innerText = (total + frete).toFixed(2);
 }
 
-// ===== FINALIZAR =====
+// ENTREGA / RETIRADA
+function atualizarEntrega() {
+    const tipo = document.getElementById("tipoEntrega").value;
+    document.getElementById("retirada").style.display = tipo === "Retirada" ? "block" : "none";
+    document.getElementById("entrega").style.display = tipo === "Entrega" ? "block" : "none";
+}
+
+// COPIAR ENDEREÇO
+function copiarEndereco() {
+    const texto = "Bairro Jardim Ana Carolina, Rua Franklin Machado de Oliveira, 30";
+    navigator.clipboard.writeText(texto);
+    alert("Endereço copiado!");
+}
+
 function finalizarPedido() {
     const nome = document.getElementById("nome").value.trim();
+    const pagamento = document.getElementById("pagamento").value;
+    const tipoEntrega = document.getElementById("tipoEntrega").value;
+
     if (!nome) return alert("Digite seu nome");
+    if (!pagamento) return alert("Selecione o pagamento");
     if (quantidade === 0) return alert("Adicione ao menos uma trufa");
 
-    const blocos = [];
+    let endereco = "";
 
-    trufas.forEach(trufa => {
-        if (trufa.itens.length === 0) return;
-
-        const mapa = {};
-
-        trufa.itens.forEach(item => {
-            const chave = `${item.tamanho}-${item.casca}-${item.preco}`;
-            if (!mapa[chave]) {
-                mapa[chave] = { ...item, qtd: 0 };
-            }
-            mapa[chave].qtd++;
-        });
-
-        const partes = Object.values(mapa).map(i =>
-            `${i.qtd}x ${i.tamanho} (casca ${i.casca}) R$${i.preco}`
-        );
-
-        blocos.push(`${trufa.nome}: ${partes.join(", ")}`);
-    });
+    if (tipoEntrega === "Retirada") {
+        endereco = "Bairro Jardim Ana Carolina, Rua Franklin Machado de Oliveira, 30";
+    } else {
+        const rua = document.getElementById("rua").value;
+        const bairro = document.getElementById("bairro").value;
+        const numero = document.getElementById("numero").value;
+        if (!rua || !bairro || !numero) return alert("Preencha o endereço");
+        endereco = `${rua}, ${numero} - ${bairro}`;
+    }
 
     const agora = new Date();
 
     const pedido = {
         nome,
-        pedido: blocos.join(" | "),
-        quantidade_total: quantidade,
+        pagamento,
+        tipo_entrega: tipoEntrega,
+        endereco,
+        quantidade,
         total: total.toFixed(2),
         frete: frete.toFixed(2),
         valor_final: (total + frete).toFixed(2),
@@ -169,11 +156,9 @@ function finalizarPedido() {
         body: JSON.stringify(pedido)
     })
     .then(() => {
-        alert("Pedido enviado com sucesso!");
+        alert("Pedido enviado!");
         location.reload();
-    })
-    .catch(() => alert("Erro ao enviar pedido"));
+    });
 }
 
-// ===== INICIAR =====
 carregarTrufas();
