@@ -4,12 +4,12 @@
 let trufas = [];
 let total = 0;
 let quantidade = 0;
-let frete = 6;
+let frete = 0;
 
 const lista = document.getElementById("lista-trufas");
 
 // ======================
-// CARREGAR TRUFAS DO FIREBASE
+// CARREGAR TRUFAS
 // ======================
 async function carregarTrufas() {
     try {
@@ -35,7 +35,7 @@ async function carregarTrufas() {
 }
 
 // ======================
-// CRIAR LISTA DE TRUFAS
+// CRIAR LISTA
 // ======================
 function criarLista() {
     lista.innerHTML = "";
@@ -73,7 +73,7 @@ function criarLista() {
 }
 
 // ======================
-// ADICIONAR / REMOVER
+// ADD / REMOVE
 // ======================
 function add(index, tamanho) {
     const trufa = trufas[index];
@@ -102,7 +102,7 @@ function remover(index, tamanho) {
 }
 
 // ======================
-// ATUALIZAÇÕES DE UI
+// UI
 // ======================
 function atualizarQtd(index, tamanho) {
     const qtd = trufas[index].itens.filter(i => i.tamanho === tamanho).length;
@@ -110,7 +110,13 @@ function atualizarQtd(index, tamanho) {
 }
 
 function atualizarResumo() {
-    frete = quantidade >= 20 ? 0 : 6;
+    const tipoEntrega = document.getElementById("tipoEntrega").value;
+
+    if (tipoEntrega === "Retirada") {
+        frete = 0;
+    } else {
+        frete = total >= 50 ? 0 : 6;
+    }
 
     document.getElementById("quantidade").innerText = quantidade;
     document.getElementById("total").innerText = total.toFixed(2);
@@ -129,10 +135,12 @@ function atualizarEntrega() {
 
     document.getElementById("entrega").style.display =
         tipo === "Entrega" ? "block" : "none";
+
+    atualizarResumo();
 }
 
 // ======================
-// COPIAR ENDEREÇO (RETIRADA)
+// COPIAR ENDEREÇO
 // ======================
 function copiarEndereco() {
     const texto =
@@ -142,7 +150,7 @@ function copiarEndereco() {
 }
 
 // ======================
-// GERAR TEXTO DO PEDIDO
+// GERAR TEXTO PEDIDO
 // ======================
 function gerarTextoPedido() {
     const partes = [];
@@ -176,7 +184,7 @@ function gerarTextoPedido() {
 }
 
 // ======================
-// FINALIZAR PEDIDO
+// FINALIZAR
 // ======================
 function finalizarPedido() {
     const nome = document.getElementById("nome").value.trim();
@@ -204,11 +212,10 @@ function finalizarPedido() {
     }
 
     const agora = new Date();
-    const textoPedido = gerarTextoPedido();
 
     const pedido = {
         nome,
-        pedido: textoPedido,
+        pedido: gerarTextoPedido(),
         quantidade_total: quantidade,
         total: total.toFixed(2),
         frete: frete.toFixed(2),

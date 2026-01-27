@@ -16,31 +16,31 @@
 
     <div class="resumo">
         <p>Total: R$ <span id="total">0.00</span></p>
-        <p>Frete: R$ <span id="frete">6.00</span></p>
+        <p>Frete: R$ <span id="frete">0.00</span></p>
         <p><strong>Valor Final: R$ <span id="final">0.00</span></strong></p>
     </div>
 
     <div class="aviso">
         Quantidade: <span id="quantidade">0</span><br>
-        Frete grátis a partir de 20 trufas
+        🚚 Frete grátis a partir de R$ 50,00
     </div>
 
     <input type="text" id="nome" placeholder="Digite seu nome">
 
-    <!-- MÉTODO DE PAGAMENTO -->
+    <!-- PAGAMENTO -->
     <select id="pagamento">
         <option value="">Selecione o método de pagamento</option>
         <option value="Dinheiro">Dinheiro</option>
         <option value="Pix">Pix</option>
     </select>
 
-    <!-- ENTREGA OU RETIRADA -->
+    <!-- ENTREGA / RETIRADA -->
     <select id="tipoEntrega" onchange="atualizarEntrega()">
         <option value="Retirada" selected>Retirada</option>
         <option value="Entrega">Entrega</option>
     </select>
 
-    <!-- ENDEREÇO DE RETIRADA -->
+    <!-- ENDEREÇO RETIRADA -->
     <div id="retirada" class="box-endereco">
         <p>
             📍 Bairro Jardim Ana Carolina<br>
@@ -49,7 +49,7 @@
         <button type="button" onclick="copiarEndereco()">Copiar endereço</button>
     </div>
 
-    <!-- ENDEREÇO DE ENTREGA -->
+    <!-- ENDEREÇO ENTREGA -->
     <div id="entrega" class="box-endereco" style="display:none;">
         <input type="text" id="rua" placeholder="Rua">
         <input type="text" id="bairro" placeholder="Bairro">
